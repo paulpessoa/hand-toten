@@ -1,0 +1,71 @@
+/* ══════════════════════════════════════════
+   HandFood Totem — style.css
+   Only what Tailwind CDN cannot handle:
+   virtual cursor, animations, and effects.
+   ══════════════════════════════════════════ */
+
+/* Virtual Cursor (MediaPipe) */
+#cursor {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  background: #ffbc0d;
+  border: 3px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 15px rgba(255, 188, 13, 0.4);
+}
+
+#cursor.clicking {
+  transform: translate(-50%, -50%) scale(0.5);
+  background: white;
+  box-shadow: 0 0 30px white;
+}
+
+/* Click Feedback */
+.clicked-effect {
+  animation: pulse 0.35s ease-out;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Ripple */
+.ripple {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffbc0d;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: ripple-expand 0.5s ease-out forwards;
+}
+
+@keyframes ripple-expand {
+  to { transform: translate(-50%, -50%) scale(5); opacity: 0; }
+}
+
+/* Mic Active */
+#btn-mic.active {
+  background: #da291c !important;
+  color: white !important;
+  animation: mic-pulse 1.2s infinite;
+}
+
+@keyframes mic-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(218, 41, 28, 0.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(218, 41, 28, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(218, 41, 28, 0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 4px; }
