@@ -56,6 +56,26 @@ This project is a showcase of maximizing the potential of **Native Web APIs** an
 
 ---
 
+## 🎮 How to Use
+
+To interact with the kiosk without touching the screen, follow these simple steps:
+
+1.  **Activate Hand Tracking**: Raise your hand in front of the webcam. A yellow cursor will appear on the screen, following your index finger.
+2.  **Navigate**: Move your hand to move the cursor. Hovering over a product or button will highlight it.
+3.  **Select (Pinch Gesture)**: To click an item, bring your **thumb and index finger together** (pinch). The cursor will shrink and pulse white, triggering a click on the element underneath.
+4.  **Add/Remove**:
+    *   **Pinch a Product**: Adds it to the cart.
+    *   **Pinch the (+) or (-)**: Adjusts the quantity.
+    *   **Pinch a selected item**: To remove, pinch again and confirm in the touchless modal.
+5.  **Voice Customization**: 
+    *   Pinch the **Microphone Icon** at the bottom.
+    *   The icon will turn red/active.
+    *   Speak your notes (e.g., *"No onions please"*).
+    *   Pinch the icon again to stop and save the note.
+6.  **Finalize**: Pinch the **FINALIZE** button to complete your order and see your receipt.
+
+---
+
 ## 🛠️ Installation & Run
 
 1. Clone the repository.
