@@ -8,12 +8,12 @@
 // PRODUCT DATA
 // ══════════════════════════════════════════
 const PRODUCTS = [
-  { name: 'Big Burger',    img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&auto=format&fit=crop', price: 8.90 },
+  { name: 'Classic Burger', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&auto=format&fit=crop', price: 8.90 },
   { name: 'Bacon Deluxe',       img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=80&auto=format&fit=crop', price: 9.90 },
   { name: 'French Fries', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80&auto=format&fit=crop', price: 4.90 },
-  { name: 'Classic Soda L',     img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80&auto=format&fit=crop', price: 2.90 },
+  { name: 'Soda (large)',       img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80&auto=format&fit=crop', price: 2.90 },
   { name: 'Caramel Sundae',     img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80&auto=format&fit=crop', price: 3.90 },
-  { name: 'Golden Nuggets',  img: 'https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?w=400&q=80&auto=format&fit=crop', price: 6.90 },
+  { name: 'Chicken Nuggets', img: 'https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?w=400&q=80&auto=format&fit=crop', price: 6.90 },
 ];
 
 // ══════════════════════════════════════════

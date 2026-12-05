@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HandFood | Touchless Smart Kiosk</title>
-  <meta name="description" content="HandFood — A touchless self-service food kiosk powered by hand tracking and voice recognition using native browser APIs.">
+  <meta name="description" content="HandFood: a touchless self-service food kiosk powered by hand tracking and voice recognition using native browser APIs.">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand:   '#ffbc0d',
-            danger:  '#da291c',
+            brand:   '#2dd4bf',
+            danger:  '#0f766e',
             surface: '#f3f4f6',
           },
           fontFamily: {
@@ -41,7 +41,7 @@
       </div>
       <div class="flex gap-3">
         <button id="btn-modal-cancel" class="flex-1 py-4 rounded-xl bg-gray-100 text-gray-800 font-black hover:bg-gray-200 transition active:scale-95 uppercase text-sm tracking-wider">Cancel</button>
-        <button id="btn-modal-confirm" class="flex-1 py-4 rounded-xl bg-danger text-white font-black hover:bg-red-700 transition active:scale-95 uppercase text-sm tracking-wider">Confirm</button>
+        <button id="btn-modal-confirm" class="flex-1 py-4 rounded-xl bg-danger text-white font-black hover:brightness-110 transition active:scale-95 uppercase text-sm tracking-wider">Confirm</button>
       </div>
     </div>
   </div>
@@ -54,7 +54,7 @@
       <h2 class="text-danger font-display text-xl tracking-tighter uppercase italic">Menu</h2>
 
       <div id="menu-categories" class="flex flex-col gap-2">
-        <button class="cat-btn w-full text-left px-5 py-3 rounded-2xl bg-brand text-black font-black text-sm shadow-md active:scale-95 transition uppercase tracking-wider">Burgers</button>
+        <button class="cat-btn w-full text-left px-5 py-3 rounded-2xl bg-brand text-black font-black text-sm shadow-md active:scale-95 transition uppercase tracking-wider">Mains</button>
         <button class="cat-btn w-full text-left px-5 py-3 rounded-2xl bg-gray-50 text-gray-700 font-bold text-sm hover:bg-gray-100 transition active:scale-95 uppercase tracking-wider border border-gray-100">Sides</button>
         <button class="cat-btn w-full text-left px-5 py-3 rounded-2xl bg-gray-50 text-gray-700 font-bold text-sm hover:bg-gray-100 transition active:scale-95 uppercase tracking-wider border border-gray-100">Beverages</button>
       </div>
@@ -93,7 +93,7 @@
 
       <!-- HEADER -->
       <div>
-        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Choose your meal</h1>
+        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Build your order</h1>
         <div class="h-1.5 w-20 bg-danger rounded-full mt-3"></div>
       </div>
 
