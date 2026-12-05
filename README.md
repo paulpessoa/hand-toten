@@ -1,88 +1,65 @@
-# 🍔 HandFood: Touchless Self-Service Kiosk
+# HandFood
 
-![HandFood Demo](demo-print.png)
+[Português](README.pt-BR.md)
 
-> **Disrupting the Fast-Food Experience with Zero-Touch Innovation.**
+Browser prototype of a self-order kiosk operated without touching the screen. A webcam tracks one hand: the index finger moves a cursor and a pinch between thumb and index finger clicks. Order notes can be dictated by voice. It is a study of gesture input for anyone exploring kiosk interfaces, not a product: there is no backend, payment or real menu.
 
-HandFood is a professional-grade, browser-native prototype for a touchless self-service kiosk. Designed for high-traffic environments like restaurants and bars, it replaces expensive 43-inch touchscreen totems with a lean, hygiene-first solution powered entirely by computer vision and native Web APIs.
+- Live demo: [paulpessoa.github.io/hand-toten](https://paulpessoa.github.io/hand-toten/) (needs a webcam)
+- Design notes: [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
 
----
+## Screenshots
 
-## 🚀 The Vision: Hardware-Agnostic Innovation
+Captured from a local run with the browser's synthetic camera (the green pattern in the camera panel).
 
-Traditional self-service totems are a massive capital expenditure. They require specialized hardware, intensive maintenance, and physical contact—which is increasingly a friction point for hygiene-conscious consumers.
+![Desktop](docs/screenshots/desktop.png)
 
-**HandFood solves this by shifting the complexity from hardware to software.** 
+| Portrait screen | Phone |
+|---|---|
+| <img src="docs/screenshots/kiosk-portrait.png" alt="Portrait screen" width="360"> | <img src="docs/screenshots/mobile.png" alt="Phone" width="220"> |
 
-By leveraging cutting-edge computer vision directly in the browser, we turn any standard monitor and webcam into a sophisticated gesture-controlled interface.
+The phone capture shows that the layout does not adapt to small screens.
 
----
+## Stack
 
-## ✨ Key Features
+HTML, CSS and JavaScript without a build step, [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (legacy `@mediapipe/hands` package), Web Speech API, Tailwind CSS through the Play CDN. Product photos are loaded from Unsplash.
 
-- **🛡️ 100% Touchless Interaction**: Navigate menus and select items using intuitive hand gestures (Pinch-to-Click).
-- **🎙️ AI-Powered Voice Notes**: Add order customizations (e.g., "no onions", "extra sauce") using integrated speech recognition.
-- **⚡ Zero-Installation Web App**: Runs in any modern browser. No app stores, no specialized OS, no proprietary SDKs.
-- **📱 Vertical Display Optimization**: Architected for 27-inch vertical displays common in modern retail environments.
-- **📊 Real-Time Performance**: High-frequency tracking with low latency for a fluid, premium feel.
+## Run it
 
----
+Serve the folder and open it in Chrome or Edge, for example:
 
-## 🛠️ Technical Stack (The "Elite" Specs)
+```bash
+git clone https://github.com/paulpessoa/hand-toten.git
+cd hand-toten
+npx serve .
+```
 
-This project is a showcase of maximizing the potential of **Native Web APIs** and high-performance frontend engineering:
+Allow camera access, and microphone access for voice notes. An internet connection is required because libraries, model files and images come from CDNs.
 
-- **[MediaPipe Hands](https://google.github.io/mediapipe/solutions/hands)**: Real-time hand tracking and keypoint detection using ML models optimized for web execution.
-- **Web Speech API**: Native browser support for high-accuracy transcriptions without external API costs or latency.
-- **Tailwind CSS**: A utility-first styling system ensuring a premium, responsive UI with zero CSS bloat.
-- **Pure JavaScript Architecture**: No heavy frameworks (React/Vue/Angular) to ensure maximum performance and minimum bundle size—critical for kiosk hardware with limited resources.
+## How to use
 
----
+1. Show one hand to the camera. A round cursor follows the index finger.
+2. Pinch thumb and index finger together over a product to add it.
+3. Use the plus and minus buttons to change the quantity. Pinching a product already in the order asks to remove it.
+4. To attach a note, pinch the microphone button, speak, and pinch again. The note goes to the next product added. The recognition language is English.
+5. Pinch "Finalize" to see the receipt, and "New Order" to start over.
 
-## 🧑‍💻 How it Works (Developer Deep Dive)
+A mouse also works.
 
-1. **Computer Vision Layer**: The webcam stream is processed by a worker-based MediaPipe instance. We track 21 hand landmarks at 30+ FPS.
-2. **Gesture Heuristics**: Click events are triggered by calculating the Euclidean distance between the thumb tip and index finger tip (landmark 4 and 8), with hysteresis and debouncing to prevent accidental triggers.
-3. **DOM Hit-Testing**: We map normalized landmark coordinates to screen pixels and use `document.elementFromPoint` to simulate clicks on UI elements, maintaining accessibility and standard event flows.
-4. **Voice Integration**: The `SpeechRecognition` interface is utilized for real-time dictation, allowing asynchronous order notes without interrupting the navigation flow.
+## Status and next steps
 
----
+Working prototype, with no automated tests.
 
-## 📈 Business Impact
+Known problems: category buttons do not filter the menu; the quantity bar covers the product name; notes dictated after the last product are not saved to it; the layout assumes a large screen; there is no message when the camera is denied.
 
-- **Cost Reduction**: Save up to 80% on hardware costs by using standard consumer-grade displays and PCs.
-- **Hygiene & Safety**: Eliminates the need for physical contact, reducing sanitization needs and improving customer confidence.
-- **Rapid Prototyping**: Validate demand and iterate on the UI/UX in days, not months.
+Next:
 
----
+- Fix the problems above.
+- Migrate to `@mediapipe/tasks-vision`.
+- Replace the Tailwind Play CDN with a built stylesheet.
+- Escape note text before rendering the receipt.
 
-## 🎮 How to Use
+## License
 
-To interact with the kiosk without touching the screen, follow these simple steps:
+No license file yet.
 
-1.  **Activate Hand Tracking**: Raise your hand in front of the webcam. A yellow cursor will appear on the screen, following your index finger.
-2.  **Navigate**: Move your hand to move the cursor. Hovering over a product or button will highlight it.
-3.  **Select (Pinch Gesture)**: To click an item, bring your **thumb and index finger together** (pinch). The cursor will shrink and pulse white, triggering a click on the element underneath.
-4.  **Add/Remove**:
-    *   **Pinch a Product**: Adds it to the cart.
-    *   **Pinch the (+) or (-)**: Adjusts the quantity.
-    *   **Pinch a selected item**: To remove, pinch again and confirm in the touchless modal.
-5.  **Voice Customization**: 
-    *   Pinch the **Microphone Icon** at the bottom.
-    *   The icon will turn red/active.
-    *   Speak your notes (e.g., *"No onions please"*).
-    *   Pinch the icon again to stop and save the note.
-6.  **Finalize**: Pinch the **FINALIZE** button to complete your order and see your receipt.
-
----
-
-## 🛠️ Installation & Run
-
-1. Clone the repository.
-2. Open `index.html` in a modern browser (Chrome/Edge recommended).
-3. Grant camera and microphone permissions.
-4. Start ordering!
-
----
-
-*HandFood — Redefining the future of retail, one gesture at a time.*
+Author: [Paul Pessoa](https://github.com/paulpessoa)
