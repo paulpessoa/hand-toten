@@ -1,57 +1,27 @@
 **English** | [Português](README.pt-BR.md)
 
-# HandFood: Touchless Self-Service Kiosk
+# HandFood
 
-A browser-only prototype of a fast-food ordering kiosk that you operate with hand gestures and your voice: a webcam and a regular monitor instead of a touchscreen totem.
+Browser prototype of a self-order kiosk operated without touching the screen. A webcam tracks one hand: the index finger moves a cursor and a pinch between thumb and index finger clicks. Order notes can be dictated by voice. It is a study of gesture input for anyone exploring kiosk interfaces, not a product: there is no backend, payment or real menu.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Hands-0097A7?logo=google&logoColor=white)
-![Web Speech API](https://img.shields.io/badge/Web%20Speech%20API-voice%20notes-4285F4?logo=googlechrome&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Play%20CDN-38B2AC?logo=tailwindcss&logoColor=white)
-![No build](https://img.shields.io/badge/build-none-lightgrey)
+- Live demo: [paulpessoa.github.io/hand-toten](https://paulpessoa.github.io/hand-toten/) (needs a webcam)
+- Documentation: [System design](docs/SYSTEM_DESIGN.md) · [Architecture](docs/architecture.md) · [Design system](docs/design-system.md)
 
-![HandFood running: product grid, receipt panel, system log and camera feed with the hand cursor](demo-print.png)
+## Screenshots
 
-## About / Problem
+Captured from a local run with the browser's synthetic camera (the green pattern in the camera panel).
 
-Self-service totems in restaurants are expensive, specialised hardware, and every customer touches the same screen. HandFood explores the opposite approach: move the complexity from hardware to software. A standard monitor and webcam become a gesture-controlled interface, with hand tracking running in the browser through MediaPipe Hands and order notes dictated through the Web Speech API.
+![Desktop](docs/screenshots/desktop.png)
 
-It is a prototype: the menu is hard-coded, there is no backend, and the "receipt" is generated in the page.
+| Portrait screen | Phone |
+|---|---|
+| <img src="docs/screenshots/kiosk-portrait.png" alt="Portrait screen" width="360"> | <img src="docs/screenshots/mobile.png" alt="Phone" width="220"> |
 
-## Features
+The phone capture shows that the layout does not adapt to small screens.
 
-- **Pinch-to-click.** MediaPipe Hands tracks one hand. The index fingertip drives a yellow on-screen cursor, and bringing thumb and index finger together triggers a click on whatever is under the cursor.
-- **Stable gestures.** Cursor position is smoothed, the pinch uses two thresholds (hysteresis) so it does not flicker, and clicks are debounced (one every 500 ms at most).
-- **Visual feedback.** The cursor shrinks and glows on a pinch, a ripple expands at the click point, and the target element pulses.
-- **Cart.** Pinch a product to add it, use `+` / `−` to change quantity, pinch a selected product again to remove it after a confirmation modal. Totals update live.
-- **Voice notes.** Pinch the microphone to start dictation (`en-US`, continuous, with interim results). The transcript fills the notes field and is attached to the next product you add.
-- **Receipt.** "Finalize" shows an order number, line items with notes, and the total in the sidebar. "New Order" clears everything.
-- **Persistence.** The cart is saved in `localStorage`, so a page reload does not lose the order.
-- **Kiosk details.** System log with timestamped events, mirrored camera preview with a status pill, custom modal instead of `alert`/`confirm`, text selection disabled.
-- **Mouse still works.** Gestures call the element's native `click()`, so the same handlers serve mouse and hand input.
+## Stack
 
-## How to use
-
-1. **Activate hand tracking.** Raise your hand in front of the webcam. A yellow cursor follows your index finger.
-2. **Navigate.** Move your hand to move the cursor.
-3. **Select (pinch).** Bring your thumb and index finger together. The cursor shrinks and pulses white and the element underneath is clicked.
-4. **Add / remove.**
-   - Pinch a product to add it to the cart.
-   - Pinch `+` or `−` to change the quantity.
-   - Pinch a selected product to remove it, then confirm in the modal.
-5. **Voice note.** Pinch the microphone button (it turns red), say your note, e.g. *"No onions please"*, and pinch it again to stop. The note goes with the next product you add.
-6. **Finalize.** Pinch **FINALIZE** to see the receipt, then **New Order** to start over.
-
-## Tech stack
-
-| Layer | Tech | Why |
-|---|---|---|
-| Hand tracking | [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) + `camera_utils` (jsDelivr CDN) | 21 hand landmarks per frame in the browser, no server and no install |
-| Voice | Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) | Dictation built into Chromium browsers, no API key |
-| UI | HTML + Tailwind CSS (Play CDN, config inline in `index.html`) | Fast iteration with utility classes and no build step |
-| Custom effects | Plain CSS (`style.css`) | Cursor, ripple and mic animations that utilities don't cover |
-| Logic | Vanilla JavaScript (`main.js`) | Small, dependency-free code for modest kiosk hardware |
-| State | In-memory array + `localStorage` | Survives reloads without a backend |
+HTML, CSS and JavaScript without a build step, [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (legacy `@mediapipe/hands` package), Web Speech API, Tailwind CSS through the Play CDN. Product photos are loaded from Unsplash.
 
 ## Architecture
 
@@ -70,62 +40,45 @@ flowchart LR
   Cart --> Render["Render grid, summary, receipt"]
 ```
 
-More diagrams (flows, sequence, state machine, data model) in [docs/architecture.md](docs/architecture.md).
+More diagrams (flows, sequence, state machine, data model) in [docs/architecture.md](docs/architecture.md) and design notes in [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
 
-## Getting started
+## Run it
 
-### Prerequisites
-
-- Chrome or Edge (the Web Speech API is not available in Firefox).
-- A webcam, and a microphone for voice notes.
-- Internet access: Tailwind, MediaPipe (scripts and model files), Google Fonts and the product images load from CDNs.
-
-### Run
-
-There is nothing to install or build.
+Serve the folder and open it in Chrome or Edge, for example:
 
 ```bash
 git clone https://github.com/paulpessoa/hand-toten.git
 cd hand-toten
-# Option 1: open index.html directly in Chrome/Edge
-# Option 2: serve it locally (camera access needs localhost or HTTPS)
-python3 -m http.server 8000   # then open http://localhost:8000
+npx serve .
 ```
 
-Allow camera and microphone access when the browser asks.
+Allow camera access, and microphone access for voice notes. An internet connection is required because libraries, model files and images come from CDNs.
 
-### Environment variables, build and tests
+## How to use
 
-None. There is no `package.json`, no build step and no automated test suite.
+1. Show one hand to the camera. A round cursor follows the index finger.
+2. Pinch thumb and index finger together over a product to add it.
+3. Use the plus and minus buttons to change the quantity. Pinching a product already in the order asks to remove it.
+4. To attach a note, pinch the microphone button, speak, and pinch again. The note goes to the next product added. The recognition language is English.
+5. Pinch "Finalize" to see the receipt, and "New Order" to start over.
 
-## Project structure
+A mouse also works.
 
-```
-hand-toten/
-├── index.html      # Layout, Tailwind config (colors, fonts), CDN scripts
-├── main.js         # Products, cart, rendering, speech, hand tracking, boot
-├── style.css       # Virtual cursor, ripple, click pulse, mic animation, scrollbar
-└── demo-print.png  # Screenshot used in this README
-```
+## Status and next steps
 
-## Known limitations
+Working prototype, with no automated tests.
 
-- The category buttons (Burgers, Sides, Beverages) are visual only; the grid always shows all six products.
-- The order number is random and nothing is sent anywhere.
-- Speech recognition is fixed to `en-US`.
+Known problems: category buttons do not filter the menu; the quantity bar covers the product name; notes dictated after the last product are not saved to it; the layout assumes a large screen; there is no message when the camera is denied.
 
-## Documentation
+Next:
 
-- [Architecture](docs/architecture.md): components, user flows, gesture sequence, state machines and data model.
-- [Design system](docs/design-system.md): color tokens, typography, components and accessibility notes.
+- Fix the problems above.
+- Migrate to `@mediapipe/tasks-vision`.
+- Replace the Tailwind Play CDN with a built stylesheet.
+- Escape note text before rendering the receipt.
 
 ## License
 
-This repository does not include a license file yet.
+No license file yet.
 
-## Author
-
-**Paul Pessoa**, Frontend Engineer, Brazil
-
-- GitHub: [@paulpessoa](https://github.com/paulpessoa)
-- LinkedIn: [paulmspessoa](https://linkedin.com/in/paulmspessoa)
+Author: [Paul Pessoa](https://github.com/paulpessoa)
