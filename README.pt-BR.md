@@ -1,11 +1,11 @@
-# HandFood
+[English](README.md) | **Português**
 
-[English](README.md)
+# HandFood
 
 Protótipo no navegador de um totem de autoatendimento operado sem tocar na tela. A webcam acompanha uma mão: o indicador move um cursor e a pinça entre polegar e indicador clica. Observações do pedido podem ser ditadas por voz. É um estudo de interação por gestos para quem explora interfaces de totem, não um produto: não há backend, pagamento nem cardápio real.
 
 - Demonstração: [paulpessoa.github.io/hand-toten](https://paulpessoa.github.io/hand-toten/) (precisa de webcam)
-- Notas de arquitetura (em inglês): [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
+- Documentação: [Notas de arquitetura (EN)](docs/SYSTEM_DESIGN.md) · [Arquitetura](docs/architecture.pt-BR.md) · [Design system](docs/design-system.pt-BR.md)
 
 ## Capturas
 
@@ -22,6 +22,25 @@ A captura de celular mostra que o layout não se adapta a telas pequenas.
 ## Stack
 
 HTML, CSS e JavaScript sem build, [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (pacote legado `@mediapipe/hands`), Web Speech API e Tailwind CSS pelo Play CDN. As fotos dos produtos vêm do Unsplash.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  Cam["Webcam"] --> MP["MediaPipe Hands"]
+  MP --> Gesture["Motor de gestos (suavização, pinça)"]
+  Gesture --> Hit["Hit test: elementFromPoint + click()"]
+  Mouse["Mouse"] --> UI
+  Hit --> UI["Handlers do DOM"]
+  Mic["Microfone"] --> Speech["Web Speech API"]
+  Speech --> Notes["Campo de observações"]
+  UI --> Cart["Estado do carrinho"]
+  Notes --> Cart
+  Cart --> LS[("localStorage")]
+  Cart --> Render["Renderiza grade, resumo e recibo"]
+```
+
+Mais diagramas (fluxos, sequência, máquina de estados e modelo de dados) em [docs/architecture.pt-BR.md](docs/architecture.pt-BR.md) e notas de arquitetura (em inglês) em [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
 
 ## Como rodar
 
